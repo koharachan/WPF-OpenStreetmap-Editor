@@ -17,6 +17,11 @@ public sealed class OsmApiClient(HttpClient httpClient) {
     public const double MaximumOverpassDownloadArea = 25;
     private const long MaximumDownloadBytes = 128L * 1024 * 1024;
     private const int MaximumIdsPerRequest = 170;
+    private const int MaximumReadRetries = 2;
+    private static readonly TimeSpan MaximumRetryDelay = TimeSpan.FromSeconds(30);
+
+    // Injectable so tests can verify retry timing without sleeping.
+    internal Func<TimeSpan, CancellationToken, Task> RetryDelay { get; init; } = Task.Delay;
 
     public async Task<byte[]> DownloadMapAsync(string apiBaseUrl, GeoBounds bounds, CancellationToken ct = default) {
         return await DownloadMapAsync(apiBaseUrl, bounds, progress: null, ct);
@@ -136,9 +141,7 @@ public sealed class OsmApiClient(HttpClient httpClient) {
     }
 
     private async Task<byte[]> DownloadPrimitiveResponseAsync(Uri uri, CancellationToken ct) {
-        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        AppUserAgent.ApplyTo(request);
-        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var response = await SendReadRequestAsync(uri, ct);
         if (response.Content.Headers.ContentLength > MaximumDownloadBytes) {
             throw new SpatialDataLimitException("OSM 成员下载响应超过 128 MB 安全上限。");
         }
@@ -181,9 +184,7 @@ public sealed class OsmApiClient(HttpClient httpClient) {
     }
 
     private async Task<byte[]> DownloadResponseAsync(Uri uri, CancellationToken ct) {
-        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        AppUserAgent.ApplyTo(request);
-        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var response = await SendReadRequestAsync(uri, ct);
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength > MaximumDownloadBytes) {
             throw new SpatialDataLimitException("OSM 下载响应超过 128 MB 安全上限，请缩小框选区域。");
@@ -201,6 +202,40 @@ public sealed class OsmApiClient(HttpClient httpClient) {
             await output.WriteAsync(buffer.AsMemory(0, read), ct);
         }
         return output.ToArray();
+    }
+
+    /// <summary>
+    /// Sends an idempotent GET and retries a bounded number of times when the server asks the
+    /// client to back off (429, 503, or the OSM API's 509 bandwidth limit). Uploads never go
+    /// through here because a retried diff upload could apply twice.
+    /// </summary>
+    private async Task<HttpResponseMessage> SendReadRequestAsync(Uri uri, CancellationToken ct) {
+        for (var attempt = 0; ; attempt++) {
+            using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+            AppUserAgent.ApplyTo(request);
+            var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
+            if (attempt >= MaximumReadRetries || !IsBackoffStatus(response.StatusCode)) return response;
+
+            var delay = GetRetryDelay(response, attempt);
+            Logger.Info($"OSM read request returned HTTP {(int)response.StatusCode}; retrying in {delay.TotalSeconds:0.#}s ({attempt + 1}/{MaximumReadRetries}): {uri.GetLeftPart(UriPartial.Path)}");
+            response.Dispose();
+            await RetryDelay(delay, ct);
+        }
+    }
+
+    internal static bool IsBackoffStatus(HttpStatusCode statusCode) {
+        return statusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.ServiceUnavailable ||
+            (int)statusCode == 509;
+    }
+
+    internal static TimeSpan GetRetryDelay(HttpResponseMessage response, int attempt) {
+        var retryAfter = response.Headers.RetryAfter;
+        TimeSpan? requested = retryAfter?.Delta ??
+            (retryAfter?.Date is { } date ? date - DateTimeOffset.UtcNow : null);
+        var delay = requested is { } value && value > TimeSpan.Zero
+            ? value
+            : TimeSpan.FromSeconds(2 * (attempt + 1));
+        return delay > MaximumRetryDelay ? MaximumRetryDelay : delay;
     }
 
     public async Task<string> GetUserDisplayNameAsync(

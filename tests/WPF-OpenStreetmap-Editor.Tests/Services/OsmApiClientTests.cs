@@ -186,6 +186,60 @@ public class OsmApiClientTests {
         Assert.NotEmpty(bytes);
     }
 
+    [Fact]
+    public async Task DownloadMapAsync_RetriesAfterRateLimitUsingRetryAfter() {
+        var requestCount = 0;
+        var handler = new CapturingHttpHandler(_ => {
+            requestCount++;
+            if (requestCount == 1) {
+                var limited = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+                limited.Headers.RetryAfter = new System.Net.Http.Headers.RetryConditionHeaderValue(TimeSpan.FromSeconds(3));
+                return limited;
+            }
+            return new HttpResponseMessage(HttpStatusCode.OK) {
+                Content = new StringContent("<osm version=\"0.6\" />")
+            };
+        });
+        var delays = new List<TimeSpan>();
+        var api = new OsmApiClient(new HttpClient(handler)) {
+            RetryDelay = (delay, _) => {
+                delays.Add(delay);
+                return Task.CompletedTask;
+            }
+        };
+
+        var bytes = await api.DownloadMapAsync("http://127.0.0.1/", new GeoBounds(103.8, 1.3, 103.81, 1.31));
+
+        Assert.NotEmpty(bytes);
+        Assert.Equal(2, requestCount);
+        Assert.Equal([TimeSpan.FromSeconds(3)], delays);
+    }
+
+    [Fact]
+    public async Task DownloadMapAsync_StopsRetryingAfterBoundedAttempts() {
+        var requestCount = 0;
+        var handler = new CapturingHttpHandler(_ => {
+            requestCount++;
+            return new HttpResponseMessage((HttpStatusCode)509);
+        });
+        var api = new OsmApiClient(new HttpClient(handler)) {
+            RetryDelay = (_, _) => Task.CompletedTask
+        };
+
+        await Assert.ThrowsAsync<HttpRequestException>(() =>
+            api.DownloadMapAsync("http://127.0.0.1/", new GeoBounds(103.8, 1.3, 103.81, 1.31)));
+
+        Assert.Equal(3, requestCount);
+    }
+
+    [Fact]
+    public void GetRetryDelay_CapsServerRequestedDelay() {
+        using var response = new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+        response.Headers.RetryAfter = new System.Net.Http.Headers.RetryConditionHeaderValue(TimeSpan.FromMinutes(10));
+
+        Assert.Equal(TimeSpan.FromSeconds(30), OsmApiClient.GetRetryDelay(response, attempt: 0));
+    }
+
     private sealed class CapturingHttpHandler(Func<HttpRequestMessage, HttpResponseMessage> responseFactory) : HttpMessageHandler {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) {
             return Task.FromResult(responseFactory(request));
