@@ -137,7 +137,7 @@ public sealed class OsmApiClient(HttpClient httpClient) {
 
     private async Task<byte[]> DownloadPrimitiveResponseAsync(Uri uri, CancellationToken ct) {
         using var request = new HttpRequestMessage(HttpMethod.Get, uri);
-        request.Headers.UserAgent.ParseAdd("WPF-OpenStreetmap-Editor/0.1");
+        AppUserAgent.ApplyTo(request);
         using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
         if (response.Content.Headers.ContentLength > MaximumDownloadBytes) {
             throw new SpatialDataLimitException("OSM 成员下载响应超过 128 MB 安全上限。");
@@ -181,7 +181,9 @@ public sealed class OsmApiClient(HttpClient httpClient) {
     }
 
     private async Task<byte[]> DownloadResponseAsync(Uri uri, CancellationToken ct) {
-        using var response = await httpClient.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct);
+        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+        AppUserAgent.ApplyTo(request);
+        using var response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
         response.EnsureSuccessStatusCode();
         if (response.Content.Headers.ContentLength > MaximumDownloadBytes) {
             throw new SpatialDataLimitException("OSM 下载响应超过 128 MB 安全上限，请缩小框选区域。");
@@ -417,7 +419,7 @@ public sealed class OsmApiClient(HttpClient httpClient) {
         string? body = null) {
         var request = new HttpRequestMessage(method, CreateUri(apiBaseUrl, relativePath));
         credential.ApplyTo(request);
-        request.Headers.UserAgent.ParseAdd("WPF-OpenStreetmap-Editor/0.1");
+        AppUserAgent.ApplyTo(request);
         if (body is not null) request.Content = new StringContent(body, new UTF8Encoding(false), "text/xml");
         return request;
     }

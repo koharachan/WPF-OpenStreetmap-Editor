@@ -12,7 +12,7 @@ public class OsmPlaceSearchServiceTests {
             Assert.Contains("limit=1", request.RequestUri.Query, StringComparison.Ordinal);
             Assert.Contains("addressdetails=1", request.RequestUri.Query, StringComparison.Ordinal);
             Assert.Contains("q=Singapore", request.RequestUri.Query, StringComparison.Ordinal);
-            Assert.Contains("WPF-OpenStreetmap-Editor/1.0", request.Headers.UserAgent.ToString(), StringComparison.Ordinal);
+            Assert.Equal(AppUserAgent.Value, request.Headers.UserAgent.ToString());
             return new HttpResponseMessage(System.Net.HttpStatusCode.OK) {
                 Content = new StringContent("""
                     [

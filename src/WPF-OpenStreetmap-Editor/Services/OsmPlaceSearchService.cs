@@ -29,7 +29,7 @@ public sealed class OsmPlaceSearchService : IDisposable {
         if (query.Length == 0) return null;
 
         using var request = new HttpRequestMessage(HttpMethod.Get, BuildSearchUri(query));
-        request.Headers.UserAgent.ParseAdd("WPF-OpenStreetmap-Editor/1.0");
+        AppUserAgent.ApplyTo(request);
         using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
         response.EnsureSuccessStatusCode();
 

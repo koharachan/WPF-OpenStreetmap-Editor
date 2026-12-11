@@ -35,7 +35,7 @@ public sealed class OAuth20Service : IOsmAuthorizationLoginService {
     public OAuth20Service(HttpClient? httpClient = null) {
         _httpClient = httpClient ?? new HttpClient();
         if (!_httpClient.DefaultRequestHeaders.UserAgent.Any()) {
-            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("WPF-OpenStreetmap-Editor/1.0");
+            _httpClient.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", AppUserAgent.Value);
         }
     }
 

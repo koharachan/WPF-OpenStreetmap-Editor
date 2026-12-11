@@ -170,6 +170,22 @@ public class OsmApiClientTests {
         Assert.Equal(124, changesetId);
     }
 
+    [Fact]
+    public async Task DownloadMapAsync_SendsVersionedUserAgent() {
+        var handler = new CapturingHttpHandler(request => {
+            Assert.Equal(AppUserAgent.Value, request.Headers.UserAgent.ToString());
+            Assert.StartsWith("WPF-OpenStreetmap-Editor/", AppUserAgent.Value, StringComparison.Ordinal);
+            return new HttpResponseMessage(HttpStatusCode.OK) {
+                Content = new StringContent("<osm version=\"0.6\" />")
+            };
+        });
+        var api = new OsmApiClient(new HttpClient(handler));
+
+        var bytes = await api.DownloadMapAsync("http://127.0.0.1/", new GeoBounds(103.8, 1.3, 103.81, 1.31));
+
+        Assert.NotEmpty(bytes);
+    }
+
     private sealed class CapturingHttpHandler(Func<HttpRequestMessage, HttpResponseMessage> responseFactory) : HttpMessageHandler {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) {
             return Task.FromResult(responseFactory(request));
