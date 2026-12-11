@@ -115,6 +115,9 @@ public sealed class OsmAccountStore {
             (uri.Scheme != Uri.UriSchemeHttps && !(uri.Scheme == Uri.UriSchemeHttp && uri.IsLoopback))) {
             throw new InvalidDataException("OSM API 地址必须使用 HTTPS；本机测试地址可以使用 HTTP。");
         }
+        if (account.AuthenticationMethod == OsmAuthenticationMethod.BasicPassword && IsOpenStreetMapOrgHost(uri)) {
+            throw new InvalidDataException(LocalizationService.Instance.GetString("Osm.Auth.BasicPasswordUnsupported"));
+        }
         if (account.AuthenticationMethod == OsmAuthenticationMethod.OAuth2) {
             if (account.OAuthPort is < 1 or > 65535) {
                 throw new InvalidDataException("OAuth 本地端口必须在 1-65535 之间。");
@@ -124,6 +127,14 @@ public sealed class OsmAccountStore {
                 throw new InvalidDataException("OAuth 重定向地址必须是本机回环地址。");
             }
         }
+    }
+
+    // openstreetmap.org (production and its dev/test instances) removed HTTP Basic auth for the
+    // API in 2024; Basic is kept only for self-hosted openstreetmap-website instances.
+    internal static bool IsOpenStreetMapOrgHost(Uri uri) {
+        var host = uri.IdnHost.TrimEnd('.');
+        return host.Equals("openstreetmap.org", StringComparison.OrdinalIgnoreCase) ||
+            host.EndsWith(".openstreetmap.org", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string NormalizeSecret(OsmAccount account, string secret) {

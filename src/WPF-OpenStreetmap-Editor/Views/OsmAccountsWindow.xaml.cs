@@ -127,7 +127,7 @@ public partial class OsmAccountsWindow : Window {
         DisplayNameTextBox.Text = "";
         ApiBaseUrlTextBox.Text = OsmApiClient.DefaultApiBaseUrl;
         UserNameTextBox.Text = "";
-        AuthenticationMethodComboBox.SelectedValue = OsmAuthenticationMethod.BasicPassword;
+        AuthenticationMethodComboBox.SelectedValue = OsmAuthenticationMethod.OAuth2;
         CredentialPasswordBox.Clear();
         StatusTextBlock.Text = "";
         OAuthStatusTextBlock.Text = "";

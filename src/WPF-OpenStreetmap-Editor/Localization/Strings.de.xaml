@@ -508,6 +508,7 @@ Downloadseite öffnen?</sys:String>
     <sys:String x:Key="Osm.Accounts.TokenRequired">Geben Sie zuerst ein Zugriffstoken ein.</sys:String>
     <sys:String x:Key="Osm.Accounts.DialogTitle">OSM-Konto</sys:String>
     <sys:String x:Key="Osm.Auth.MissingPassword">Dem OSM-Konto fehlt ein Kennwort.</sys:String>
+    <sys:String x:Key="Osm.Auth.BasicPasswordUnsupported">openstreetmap.org akzeptiert keine Anmeldung mit Benutzername und Kennwort mehr. Verwenden Sie für dieses Konto OAuth 2.0; Benutzername und Kennwort funktionieren nur mit selbst gehosteten OSM-Servern.</sys:String>
     <sys:String x:Key="Osm.Auth.MissingToken">Dem OSM-Konto fehlt ein Zugriffstoken.</sys:String>
     <sys:String x:Key="Osm.Auth.MissingUserName">Dem OSM-Konto fehlt ein Benutzername.</sys:String>
     <sys:String x:Key="Osm.Auth.UnsupportedMethod">Nicht unterstützte OSM-Authentifizierungsmethode.</sys:String>

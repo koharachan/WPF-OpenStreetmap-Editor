@@ -508,6 +508,7 @@
     <sys:String x:Key="Osm.Accounts.TokenRequired">先にアクセス トークンを入力してください。</sys:String>
     <sys:String x:Key="Osm.Accounts.DialogTitle">OSM アカウント</sys:String>
     <sys:String x:Key="Osm.Auth.MissingPassword">OSM アカウントにパスワードがありません。</sys:String>
+    <sys:String x:Key="Osm.Auth.BasicPasswordUnsupported">openstreetmap.org はユーザー名とパスワードによるログインに対応しなくなりました。このアカウントには OAuth 2.0 を使用してください。ユーザー名とパスワードは自前の OSM サーバーでのみ使用できます。</sys:String>
     <sys:String x:Key="Osm.Auth.MissingToken">OSM アカウントにアクセス トークンがありません。</sys:String>
     <sys:String x:Key="Osm.Auth.MissingUserName">OSM アカウントにユーザー名がありません。</sys:String>
     <sys:String x:Key="Osm.Auth.UnsupportedMethod">サポートされていない OSM 認証方法です。</sys:String>

@@ -521,6 +521,7 @@
     <sys:String x:Key="Osm.Accounts.TokenRequired">Сначала введите токен доступа.</sys:String>
     <sys:String x:Key="Osm.Accounts.DialogTitle">Учётная запись OSM</sys:String>
     <sys:String x:Key="Osm.Auth.MissingPassword">В учётной записи OSM отсутствует пароль.</sys:String>
+    <sys:String x:Key="Osm.Auth.BasicPasswordUnsupported">openstreetmap.org больше не принимает вход по имени пользователя и паролю. Используйте OAuth 2.0 для этой учётной записи; имя пользователя и пароль работают только с собственными серверами OSM.</sys:String>
     <sys:String x:Key="Osm.Auth.MissingToken">В учётной записи OSM отсутствует токен доступа.</sys:String>
     <sys:String x:Key="Osm.Auth.MissingUserName">В учётной записи OSM отсутствует имя пользователя.</sys:String>
     <sys:String x:Key="Osm.Auth.UnsupportedMethod">Неподдерживаемый метод аутентификации OSM.</sys:String>

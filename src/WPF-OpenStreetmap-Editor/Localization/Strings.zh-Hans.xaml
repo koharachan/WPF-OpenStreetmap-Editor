@@ -466,6 +466,7 @@
     <sys:String x:Key="Osm.Accounts.TokenRequired">请先输入访问令牌。</sys:String>
     <sys:String x:Key="Osm.Accounts.DialogTitle">OSM 账号</sys:String>
     <sys:String x:Key="Osm.Auth.MissingPassword">OSM 账号缺少密码。</sys:String>
+    <sys:String x:Key="Osm.Auth.BasicPasswordUnsupported">openstreetmap.org 已不再支持用户名和密码登录。请为此账号使用 OAuth 2.0；用户名和密码仅适用于自建的 OSM 服务器。</sys:String>
     <sys:String x:Key="Osm.Auth.MissingToken">OSM 账号缺少访问令牌。</sys:String>
     <sys:String x:Key="Osm.Auth.MissingUserName">OSM 账号缺少用户名。</sys:String>
     <sys:String x:Key="Osm.Auth.UnsupportedMethod">不支持的 OSM 认证方式。</sys:String>

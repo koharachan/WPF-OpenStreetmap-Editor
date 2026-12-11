@@ -36,6 +36,7 @@ public class OsmAccountStoreTests {
             var account = new OsmAccount {
                 Id = "basic",
                 DisplayName = "Alice",
+                ApiBaseUrl = SelfHostedApiBaseUrl,
                 AuthenticationMethod = OsmAuthenticationMethod.BasicPassword,
                 UserName = "alice",
                 IsActive = true
@@ -60,11 +61,12 @@ public class OsmAccountStoreTests {
         var credentials = new MemoryCredentialStore();
         try {
             var store = new OsmAccountStore(path, credentials);
-            store.SaveAccount(new OsmAccount { Id = "same", DisplayName = "Alice", IsActive = true }, "oauth-token");
+            store.SaveAccount(new OsmAccount { Id = "same", DisplayName = "Alice", ApiBaseUrl = SelfHostedApiBaseUrl, IsActive = true }, "oauth-token");
 
             store.SaveAccount(new OsmAccount {
                 Id = "same",
                 DisplayName = "Alice",
+                ApiBaseUrl = SelfHostedApiBaseUrl,
                 AuthenticationMethod = OsmAuthenticationMethod.BasicPassword,
                 UserName = "alice",
                 IsActive = true
@@ -94,6 +96,45 @@ public class OsmAccountStoreTests {
             DeleteTestDirectory(root);
         }
     }
+
+    [Theory]
+    [InlineData("https://api.openstreetmap.org/")]
+    [InlineData("https://www.openstreetmap.org/")]
+    [InlineData("https://master.apis.dev.openstreetmap.org/")]
+    public void Validate_RejectsBasicPasswordForOpenStreetMapOrg(string apiBaseUrl) {
+        var account = new OsmAccount {
+            DisplayName = "Alice",
+            ApiBaseUrl = apiBaseUrl,
+            AuthenticationMethod = OsmAuthenticationMethod.BasicPassword,
+            UserName = "alice"
+        };
+
+        Assert.Throws<InvalidDataException>(() => OsmAccountStore.Validate(account));
+    }
+
+    [Fact]
+    public void Validate_AllowsBasicPasswordForSelfHostedServerAndOAuthForOpenStreetMapOrg() {
+        OsmAccountStore.Validate(new OsmAccount {
+            DisplayName = "Self-hosted",
+            ApiBaseUrl = SelfHostedApiBaseUrl,
+            AuthenticationMethod = OsmAuthenticationMethod.BasicPassword,
+            UserName = "alice"
+        });
+        OsmAccountStore.Validate(new OsmAccount {
+            DisplayName = "OSM",
+            ApiBaseUrl = OsmApiClient.DefaultApiBaseUrl,
+            AuthenticationMethod = OsmAuthenticationMethod.OAuth2
+        });
+        // A look-alike domain must not be treated as openstreetmap.org.
+        OsmAccountStore.Validate(new OsmAccount {
+            DisplayName = "Look-alike",
+            ApiBaseUrl = "https://notopenstreetmap.org/",
+            AuthenticationMethod = OsmAuthenticationMethod.BasicPassword,
+            UserName = "alice"
+        });
+    }
+
+    private const string SelfHostedApiBaseUrl = "https://osm.example.org/";
 
     private static string CreateTestDirectory() {
         var path = Path.Combine(Path.GetTempPath(), "wpf-osm-editor-account-tests", Guid.NewGuid().ToString("N"));

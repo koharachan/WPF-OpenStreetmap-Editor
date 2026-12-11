@@ -113,6 +113,7 @@ public sealed class LocalizationService : INotifyPropertyChanged {
             ["Osm.Accounts.BasicPassword"] = "User name and password",
             ["Osm.Accounts.Unknown"] = "Unknown",
             ["Osm.Auth.MissingPassword"] = "The OSM account is missing a password.",
+            ["Osm.Auth.BasicPasswordUnsupported"] = "openstreetmap.org no longer accepts user name and password sign-in. Use OAuth 2.0 for this account; user name and password only work with self-hosted OSM servers.",
             ["Osm.Auth.MissingToken"] = "The OSM account is missing an access token.",
             ["Osm.Auth.MissingUserName"] = "The OSM account is missing a user name.",
             ["Osm.Auth.UnsupportedMethod"] = "Unsupported OSM authentication method.",

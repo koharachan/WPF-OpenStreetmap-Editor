@@ -526,6 +526,7 @@
     <sys:String x:Key="Osm.Accounts.TokenRequired">請先輸入存取權杖。</sys:String>
     <sys:String x:Key="Osm.Accounts.DialogTitle">OSM 帳戶</sys:String>
     <sys:String x:Key="Osm.Auth.MissingPassword">OSM 帳戶缺少密碼。</sys:String>
+    <sys:String x:Key="Osm.Auth.BasicPasswordUnsupported">openstreetmap.org 已不再支援使用者名稱和密碼登入。請為此帳戶使用 OAuth 2.0；使用者名稱和密碼僅適用於自架的 OSM 伺服器。</sys:String>
     <sys:String x:Key="Osm.Auth.MissingToken">OSM 帳戶缺少存取權杖。</sys:String>
     <sys:String x:Key="Osm.Auth.MissingUserName">OSM 帳戶缺少使用者名稱。</sys:String>
     <sys:String x:Key="Osm.Auth.UnsupportedMethod">不支援的 OSM 驗證方法。</sys:String>
