@@ -4409,7 +4409,7 @@ public partial class MainWindow : Window {
             Directory.CreateDirectory(temporaryDirectory);
             temporaryPath = Path.Combine(temporaryDirectory, $"osm-download-{Guid.NewGuid():N}.osm");
             await File.WriteAllBytesAsync(temporaryPath, bytes, ct);
-            var document = await SpatialDataService.ImportAsync(temporaryPath);
+            var document = await SpatialDataService.ImportAsync(temporaryPath, ct: ct);
             document.Name = L.Format("Main.OsmDownloadDocumentName", DateTime.Now);
             document.ActiveDataLayer.DownloadBounds = bounds;
             document.SourcePath = null;
