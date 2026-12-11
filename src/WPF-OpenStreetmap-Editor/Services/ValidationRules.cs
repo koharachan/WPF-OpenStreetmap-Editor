@@ -41,8 +41,45 @@ internal sealed class TagValidationRule : IValidationRule {
                     $"Tag '{key}' has an empty value.",
                     target,
                     new ValidationFixSuggestion(ValidationFixKind.RemoveTag, "Remove the empty tag.", key));
+            } else if (HasSurroundingWhitespace(value)) {
+                yield return new ValidationIssue(
+                    "tag.value-whitespace",
+                    ValidationSeverity.Warning,
+                    $"Tag '{key}' value has leading or trailing whitespace.",
+                    target);
+            }
+            if (!string.IsNullOrWhiteSpace(key) && HasSurroundingWhitespace(key)) {
+                yield return new ValidationIssue(
+                    "tag.key-whitespace",
+                    ValidationSeverity.Warning,
+                    $"Tag key '{key}' has leading or trailing whitespace.",
+                    target);
+            }
+            if (CountCharacters(key) > MaximumTagLength || CountCharacters(value) > MaximumTagLength) {
+                yield return new ValidationIssue(
+                    "tag.too-long",
+                    ValidationSeverity.Error,
+                    $"Tag '{TruncateForMessage(key)}' exceeds the OSM limit of {MaximumTagLength} characters for keys and values; the upload would be rejected.",
+                    target);
             }
         }
+    }
+
+    // The OSM API rejects keys or values longer than 255 Unicode characters (code points).
+    private const int MaximumTagLength = 255;
+
+    private static int CountCharacters(string text) {
+        var count = 0;
+        foreach (var _ in text.EnumerateRunes()) count++;
+        return count;
+    }
+
+    private static bool HasSurroundingWhitespace(string text) {
+        return text.Length > 0 && (char.IsWhiteSpace(text[0]) || char.IsWhiteSpace(text[^1]));
+    }
+
+    private static string TruncateForMessage(string key) {
+        return key.Length <= 40 ? key : key[..40] + "…";
     }
 
     private static bool IsInvalidKey(string key) {

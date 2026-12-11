@@ -26,6 +26,34 @@ public class ValidationServiceTests {
     }
 
     [Fact]
+    public void ValidateFeatures_ReportsTagsTheOsmApiWouldReject() {
+        var feature = Feature(MapGeometryType.Point, [new GeoPoint(0, 0)]);
+        feature.Attributes["description"] = new string('a', 256);
+        feature.Attributes["note"] = new string('a', 255);
+        feature.Attributes["name"] = "Main Street ";
+        feature.Attributes[" shop"] = "bakery";
+
+        var issues = _service.ValidateFeatures([feature]);
+
+        var tooLong = Assert.Single(issues, issue => issue.RuleId == "tag.too-long");
+        Assert.Equal(ValidationSeverity.Error, tooLong.Severity);
+        Assert.Contains("description", tooLong.Message, StringComparison.Ordinal);
+        Assert.Single(issues, issue => issue.RuleId == "tag.value-whitespace");
+        Assert.Single(issues, issue => issue.RuleId == "tag.key-whitespace");
+    }
+
+    [Fact]
+    public void ValidateFeatures_CountsTagLengthInUnicodeCharacters() {
+        var feature = Feature(MapGeometryType.Point, [new GeoPoint(0, 0)]);
+        // 255 emoji are 510 UTF-16 code units but only 255 characters for the OSM API.
+        feature.Attributes["name"] = string.Concat(Enumerable.Repeat("\U0001F600", 255));
+
+        var issues = _service.ValidateFeatures([feature]);
+
+        Assert.DoesNotContain(issues, issue => issue.RuleId == "tag.too-long");
+    }
+
+    [Fact]
     public void ValidateFeatures_ReportsInsufficientDuplicateUnclosedAndSelfIntersectingGeometry() {
         var shortLine = Feature(MapGeometryType.LineString, [new GeoPoint(0, 0)]);
         var duplicateLine = Feature(MapGeometryType.LineString, [
