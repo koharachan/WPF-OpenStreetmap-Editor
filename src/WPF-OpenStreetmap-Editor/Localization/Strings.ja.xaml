@@ -237,6 +237,12 @@
     <sys:String x:Key="Main.OsmUpload.ServerResponse">サーバー応答: {0}</sys:String>
     <sys:String x:Key="Main.OsmUpload.AuthenticationFailed">OSM が認証情報を拒否しました。保存済みの認証情報を確認するか、アカウントを再接続してください。</sys:String>
     <sys:String x:Key="Main.OsmUpload.WritePermissionRequired">このアカウントには OSM への書き込み権限がありません。write_api 権限を許可して再接続してください。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.Generic">OSM がサーバー上の新しいデータとの競合を報告しました。範囲を再ダウンロードし、編集をやり直してから再度アップロードしてください。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.VersionMismatch">{0} {1} はサーバー上で他のユーザーに変更されています（ローカル版 {2}、サーバー版 {3}）。範囲を再ダウンロードし、編集をやり直してから再度アップロードしてください。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.ChangesetClosed">変更セット {0} はサーバーによって既に閉じられています（開いている時間が長すぎるか、上限に達しました）。新しい変更セットで再度アップロードしてください。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.StillInUse">{0} {1} はサーバー上の他のオブジェクトが使用しているため削除できません（{2}）。範囲を再ダウンロードしてそれらのオブジェクトを確認してください。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.MissingReferences">{0} {1} はサーバー上に存在しないか削除済みのオブジェクトを参照しています（{2}）。範囲を再ダウンロードしてこのオブジェクトを修正してください。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.AlreadyDeleted">{0} {1} はサーバー上で既に削除されています。アップロード前に範囲を再ダウンロードしてください。</sys:String>
     <sys:String x:Key="Main.ZoomLimit">地図 0-{0} / 画像 0-{1}</sys:String>
 
     <sys:String x:Key="Settings.Title">設定</sys:String>

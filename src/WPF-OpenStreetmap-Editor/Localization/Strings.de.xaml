@@ -237,6 +237,12 @@ Downloadseite öffnen?</sys:String>
     <sys:String x:Key="Main.OsmUpload.ServerResponse">Serverantwort: {0}</sys:String>
     <sys:String x:Key="Main.OsmUpload.AuthenticationFailed">OSM hat die Zugangsdaten abgelehnt. Prüfen Sie die gespeicherten Zugangsdaten oder verbinden Sie das Konto erneut.</sys:String>
     <sys:String x:Key="Main.OsmUpload.WritePermissionRequired">Dieses Konto darf nicht in OSM schreiben. Verbinden Sie es erneut und erteilen Sie die Berechtigung write_api.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.Generic">OSM meldet einen Konflikt mit neueren Daten auf dem Server. Laden Sie den Bereich erneut herunter, wiederholen Sie Ihre Änderungen und laden Sie sie erneut hoch.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.VersionMismatch">{0} {1} wurde auf dem Server von jemand anderem geändert (Ihre Version {2}, Serverversion {3}). Laden Sie den Bereich erneut herunter, wiederholen Sie die Änderung und laden Sie sie erneut hoch.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.ChangesetClosed">Der Änderungssatz {0} wurde vom Server bereits geschlossen (zu lange geöffnet oder Größenlimit erreicht). Laden Sie erneut hoch, um einen neuen Änderungssatz zu verwenden.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.StillInUse">{0} {1} kann nicht gelöscht werden, weil andere Objekte auf dem Server es noch verwenden ({2}). Laden Sie den Bereich erneut herunter, um diese Objekte zu sehen.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.MissingReferences">{0} {1} verweist auf Objekte, die auf dem Server nicht existieren oder gelöscht wurden ({2}). Laden Sie den Bereich erneut herunter und korrigieren Sie dieses Objekt.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.AlreadyDeleted">{0} {1} wurde auf dem Server bereits gelöscht. Laden Sie den Bereich vor dem Hochladen erneut herunter.</sys:String>
     <sys:String x:Key="Main.ZoomLimit">Karte 0-{0} / Bilddaten 0-{1}</sys:String>
 
     <sys:String x:Key="Settings.Title">Einstellungen</sys:String>

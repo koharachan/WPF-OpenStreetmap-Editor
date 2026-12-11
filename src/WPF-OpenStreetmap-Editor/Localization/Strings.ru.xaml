@@ -236,6 +236,12 @@
     <sys:String x:Key="Main.OsmUpload.ServerResponse">Ответ сервера: {0}</sys:String>
     <sys:String x:Key="Main.OsmUpload.AuthenticationFailed">OSM отклонил данные учётной записи. Проверьте сохранённые данные или подключите аккаунт повторно.</sys:String>
     <sys:String x:Key="Main.OsmUpload.WritePermissionRequired">У этой учётной записи нет права записи в OSM. Подключите её повторно, предоставив разрешение write_api.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.Generic">OSM сообщил о конфликте с более новыми данными на сервере. Загрузите область заново, повторите правки и отправьте их снова.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.VersionMismatch">{0} {1} был изменён на сервере другим участником (ваша версия {2}, версия на сервере {3}). Загрузите область заново, повторите правку и отправьте снова.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.ChangesetClosed">Пакет правок {0} уже закрыт сервером (был открыт слишком долго или достиг предела размера). Отправьте снова, чтобы использовать новый пакет правок.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.StillInUse">{0} {1} нельзя удалить: на сервере его всё ещё используют другие объекты ({2}). Загрузите область заново, чтобы увидеть эти объекты.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.MissingReferences">{0} {1} ссылается на объекты, которых нет на сервере или которые удалены ({2}). Загрузите область заново и исправьте этот объект.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.AlreadyDeleted">{0} {1} уже удалён на сервере. Перед отправкой загрузите область заново.</sys:String>
     <sys:String x:Key="Main.ZoomLimit">Карта 0-{0} / изображения 0-{1}</sys:String>
 
     <sys:String x:Key="Settings.Title">Настройки</sys:String>

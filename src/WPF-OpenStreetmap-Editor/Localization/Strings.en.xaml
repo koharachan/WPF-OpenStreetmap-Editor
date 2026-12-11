@@ -237,6 +237,12 @@ Open the download page?</sys:String>
     <sys:String x:Key="Main.OsmUpload.ServerResponse">Server response: {0}</sys:String>
     <sys:String x:Key="Main.OsmUpload.AuthenticationFailed">OSM rejected the account credentials. Check the saved credentials or reconnect the account, then try again.</sys:String>
     <sys:String x:Key="Main.OsmUpload.WritePermissionRequired">This account does not have permission to write to OSM. Reconnect it and grant the write_api permission before retrying.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.Generic">OSM reported a conflict with newer data on the server. Download the area again, re-apply your edits and upload again.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.VersionMismatch">{0} {1} was changed on the server by someone else (your version {2}, server version {3}). Download the area again, re-apply your edit and upload again.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.ChangesetClosed">Changeset {0} was already closed by the server (it was open too long or reached its size limit). Upload again to use a new changeset.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.StillInUse">{0} {1} cannot be deleted because other objects on the server still use it ({2}). Download the area again to see those objects.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.MissingReferences">{0} {1} refers to objects that do not exist or were deleted on the server ({2}). Download the area again and fix this object.</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.AlreadyDeleted">{0} {1} has already been deleted on the server. Download the area again before uploading.</sys:String>
     <sys:String x:Key="Main.ZoomLimit">Map 0-{0} / imagery 0-{1}</sys:String>
 
     <sys:String x:Key="Settings.Title">Settings</sys:String>

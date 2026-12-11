@@ -226,6 +226,12 @@
     <sys:String x:Key="Main.OsmUpload.ServerResponse">伺服器回應：{0}</sys:String>
     <sys:String x:Key="Main.OsmUpload.AuthenticationFailed">OSM 拒絕了帳戶憑證。請檢查已儲存的憑證或重新連線帳戶，然後再試一次。</sys:String>
     <sys:String x:Key="Main.OsmUpload.WritePermissionRequired">此帳戶沒有寫入 OSM 的權限。請重新連線帳戶並授予 write_api 權限後再試一次。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.Generic">OSM 回報與伺服器上的較新資料發生衝突。請重新下載該區域，重新套用修改後再上傳。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.VersionMismatch">{0} {1} 已被其他人在伺服器上修改（本機版本 {2}，伺服器版本 {3}）。請重新下載該區域，重新套用修改後再上傳。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.ChangesetClosed">變更集 {0} 已被伺服器關閉（開啟時間過長或已達大小上限）。請重新上傳以使用新的變更集。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.StillInUse">{0} {1} 無法刪除，因為伺服器上仍有其他物件在使用它（{2}）。請重新下載該區域查看這些物件。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.MissingReferences">{0} {1} 參照了伺服器上不存在或已刪除的物件（{2}）。請重新下載該區域並修正此物件。</sys:String>
+    <sys:String x:Key="Main.OsmUpload.Conflict.AlreadyDeleted">{0} {1} 已在伺服器上被刪除。請重新下載該區域後再上傳。</sys:String>
     <sys:String x:Key="Main.ZoomLimit">地圖 0-{0} / 影像 0-{1}</sys:String>
 
     <sys:String x:Key="Settings.Title">設定</sys:String>

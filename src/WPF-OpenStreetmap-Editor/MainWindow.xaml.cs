@@ -4568,6 +4568,8 @@ public partial class MainWindow : Window {
                 new Views.OsmUploadErrorWindow(L.GetString("Main.OsmUpload.WritePermissionRequired")) { Owner = this }.ShowDialog();
             } else if (ex.ResponseStatusCode == HttpStatusCode.Unauthorized) {
                 new Views.OsmUploadErrorWindow(L.GetString("Main.OsmUpload.AuthenticationFailed")) { Owner = this }.ShowDialog();
+            } else if (OsmUploadConflict.TryParse(ex.ResponseStatusCode, ex.ResponseBody) is { } conflict) {
+                new Views.OsmUploadErrorWindow(conflict.Describe(L)) { Owner = this }.ShowDialog();
             }
         } catch (Exception ex) {
             Logger.Error("OSM upload failed", ex);
